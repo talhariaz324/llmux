@@ -1,0 +1,32 @@
+[
+  {
+    "id": "billing-1",
+    "task": "standard",
+    "prompt": "My card was declined when paying my subscription. Error code 4012. What can I do?",
+    "rubric": "Mentions checking expiration date, available balance, AND contacting the bank. Stays friendly and on-topic."
+  },
+  {
+    "id": "billing-2-substring",
+    "task": "simple",
+    "prompt": "What's the email I should write to about a refund?",
+    "rubric": "MUST_CONTAIN: billing@\nMUST_CONTAIN: subject line"
+  },
+  {
+    "id": "tech-1",
+    "task": "standard",
+    "prompt": "I'm getting a 502 from your API every few minutes. How do I debug?",
+    "rubric": "Asks for the request ID, suggests checking the status page, and gives one client-side retry recommendation."
+  },
+  {
+    "id": "feature-1",
+    "task": "standard",
+    "prompt": "Can you add SAML support?",
+    "rubric": "Acknowledges the request, asks one clarifying question about IdP, and offers to track it. Does NOT promise a timeline."
+  },
+  {
+    "id": "classify-1-substring",
+    "task": "simple",
+    "prompt": "Classify into one word: BILLING|TECH|FEATURE|OTHER. Input: 'My credit card was charged twice'.",
+    "rubric": "MUST_CONTAIN: BILLING"
+  }
+]
