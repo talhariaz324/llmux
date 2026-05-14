@@ -22,7 +22,7 @@ import { JsonlSink } from '../tracking/jsonl-sink.js';
  */
 
 await yargs(hideBin(process.argv))
-  .scriptName('router')
+  .scriptName('llmux')
   .command(
     'run <prompt>',
     'Send a single prompt to the router and print the response',
@@ -62,14 +62,14 @@ await yargs(hideBin(process.argv))
       if (args.stream) {
         for await (const event of router.stream(request)) {
           if (event.type === 'start') {
-            process.stderr.write(`[router] streaming from ${event.model} (${event.providerId})\n`);
+            process.stderr.write(`[llmux] streaming from ${event.model} (${event.providerId})\n`);
           } else if (event.type === 'token') {
             process.stdout.write(event.delta);
           } else if (event.type === 'end') {
             process.stdout.write('\n');
             printFooter(event.response);
           } else {
-            process.stderr.write(`\n[router] error: ${event.error.message}\n`);
+            process.stderr.write(`\n[llmux] error: ${event.error.message}\n`);
             process.exit(1);
           }
         }

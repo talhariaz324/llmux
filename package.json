@@ -1,5 +1,5 @@
 {
-  "name": "multi-model-router",
+  "name": "llmux",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "router": "dist/cli/index.js"
+    "llmux": "dist/cli/index.js"
   },
   "files": ["dist", "README.md", "LICENSE"],
   "scripts": {

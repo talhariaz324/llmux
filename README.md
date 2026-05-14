@@ -1,11 +1,13 @@
-# multi-model-router
+# llmux
 
-[![ci](https://github.com/talhariaz324/multi-model-router/actions/workflows/ci.yml/badge.svg)](https://github.com/talhariaz324/multi-model-router/actions/workflows/ci.yml)
+[![ci](https://github.com/talhariaz324/llmux/actions/workflows/ci.yml/badge.svg)](https://github.com/talhariaz324/llmux/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](.nvmrc)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue)](tsconfig.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A cost-aware LLM router for TypeScript: route each call to the cheapest model that can handle it, fall back automatically on failure, capture prompt-cache savings, and prove quality with an eval harness. Real Anthropic + OpenAI + Together integrations — no stubs.
+**A cost-aware multi-provider LLM router for TypeScript.** Route each call to the cheapest model that can handle it, fall back automatically on failure, capture prompt-cache savings, and prove quality with an eval harness. Real Anthropic + OpenAI + Together integrations — no stubs.
+
+`llmux` reads as "LLM-mux": multiplex across model providers the way `tmux` multiplexes across terminal sessions. One library between your code and N vendors.
 
 This is the kind of LLM-infrastructure piece an AI-shop hiring team looks for in 2026: token-economics literacy, provider-abstraction discipline, observability built in, and a measurable definition of "good enough."
 
@@ -14,7 +16,7 @@ This is the kind of LLM-infrastructure piece an AI-shop hiring team looks for in
 ## What it does
 
 ```ts
-import { Router, AnthropicProvider, OpenAIProvider } from 'multi-model-router';
+import { Router, AnthropicProvider, OpenAIProvider } from 'llmux';
 
 const router = new Router({
   providers: [new AnthropicProvider(), new OpenAIProvider()],
@@ -140,7 +142,7 @@ The response cache is **caller-keyed, not content-hashed**. Hashing prompts to "
 ## Prompt-caching with Anthropic
 
 ```ts
-import { Router, AnthropicProvider } from 'multi-model-router';
+import { Router, AnthropicProvider } from 'llmux';
 
 const router = new Router({ providers: [new AnthropicProvider()] });
 
@@ -207,7 +209,7 @@ The example prints the per-step cost and an "if always-Opus" comparison so the s
 The router's whole value proposition is "smart routing preserves quality." It only counts if you can prove it.
 
 ```ts
-import { runEval, llmJudge, Router, AnthropicProvider } from 'multi-model-router';
+import { runEval, llmJudge, Router, AnthropicProvider } from 'llmux';
 
 const router = new Router({ providers: [new AnthropicProvider()] });
 
@@ -239,6 +241,8 @@ Two judges ship:
 
 ## CLI
 
+After `npm install`, the package exposes a `llmux` bin. During development, use `tsx` to run the TypeScript source directly:
+
 ```bash
 # one-shot
 npx tsx src/cli/index.ts run "Summarize the transactional outbox pattern in 3 lines" --task standard
@@ -255,6 +259,8 @@ npx tsx src/cli/index.ts run "..." --log usage.jsonl
 # inspect the catalog (prices, task suitability)
 npx tsx src/cli/index.ts models
 ```
+
+Once `npm run build` has produced `dist/`, the same surface is available as `llmux run ...` via the `bin` entry in `package.json`.
 
 Footer printed on every call:
 
@@ -286,7 +292,7 @@ Footer printed on every call:
 ## Repo layout
 
 ```
-multi-model-router/
+llmux/
 ├── src/
 │   ├── catalog.ts                       # model registry: prices, task fit, latency
 │   ├── types.ts                         # provider-agnostic request/response types

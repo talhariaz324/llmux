@@ -1,6 +1,6 @@
 # Architecture
 
-Notes on the internal shape of `multi-model-router`. The README's "Why each design choice" table is the short form; this is the long form for reviewers who open the box.
+Notes on the internal shape of `llmux`. The README's "Why each design choice" table is the short form; this is the long form for reviewers who open the box.
 
 ## Module map
 

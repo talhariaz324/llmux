@@ -59,7 +59,7 @@ export class UsageTracker {
         // Sinks are best-effort. A misbehaving sink must not break the
         // request path — surface to stderr and continue.
         // eslint-disable-next-line no-console
-        console.error('[multi-model-router] usage sink error:', err);
+        console.error('[llmux] usage sink error:', err);
       }
     }
   }

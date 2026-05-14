@@ -57,7 +57,7 @@ Use when you have a strong opinion about preferred order and want a deterministi
 The smallest meaningful strategy is a one-method class:
 
 ```ts
-import { MODEL_CATALOG, type RoutingStrategy } from 'multi-model-router';
+import { MODEL_CATALOG, type RoutingStrategy } from 'llmux';
 
 export class AnthropicOnlyStrategy implements RoutingStrategy {
   readonly name = 'anthropic-only';
